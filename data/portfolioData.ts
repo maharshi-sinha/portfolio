@@ -227,24 +227,6 @@ export const portfolioData = {
       pageNumber: "p. 10",
     },
     {
-      id: "carbon-calculator",
-      title: "Carbon Footprint Calculator",
-      category: "mobile",
-      categoryLabel: "Mobile App • Eco-Tech",
-      tagline: "Personalized environmental impact tracking mobile application with actionable reduction insights.",
-      description: "A comprehensive Flutter application designed to calculate, visualize, and gamify personal carbon footprint reduction. Calculates emissions across transit, diet, energy consumption, and lifestyle.",
-      highlights: [
-        "Interactive emissions estimation algorithms based on verified environmental benchmarks.",
-        "Firebase Firestore integration for tracking progress over time with dynamic data charting.",
-        "Modular Postman-tested REST API pipelines for location-aware environmental metrics.",
-        "Clean, intuitive UX designed to motivate behavioral change with goal milestones."
-      ],
-      techStack: ["Flutter", "Dart", "Firebase", "Postman", "Data Visualization"],
-      githubUrl: "https://github.com/maharshi-sinha/Carbon-Foot-Print-Calculator",
-      featured: true,
-      pageNumber: "p. 14",
-    },
-    {
       id: "task-manager",
       title: "TaskFlow Architecture",
       category: "mobile",
@@ -260,25 +242,7 @@ export const portfolioData = {
       techStack: ["Flutter", "Dart", "Firebase Auth", "Firestore", "Provider Pattern"],
       githubUrl: "https://github.com/maharshi-sinha/task_manager",
       featured: true,
-      pageNumber: "p. 18",
-    },
-    {
-      id: "notebook-portfolio",
-      title: "Notebook Portfolio Engine",
-      category: "fullstack",
-      categoryLabel: "Web Platform • Creative Engineering",
-      tagline: "Subtle monochrome engineering portfolio styled as an interactive physical journal.",
-      description: "A bespoke Next.js 14 web application blending an editorial paper notebook aesthetic with modern reactive capabilities — featuring an interactive visitor doodle pad, live IST timekeeping, and tactile page-turning mechanics.",
-      highlights: [
-        "Built on Next.js App Router with TypeScript and Tailwind CSS utility styling.",
-        "Automated CI/CD validation pipeline with GitHub Actions and edge deployment on Vercel.",
-        "Dual monochrome modes: Ivory Paper (Light) and Field Notes Noir (Dark).",
-        "Interactive HTML5 canvas visitor scratchpad with sketch export and clipboard integration."
-      ],
-      techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel", "GitHub Actions", "Canvas API"],
-      githubUrl: "https://github.com/maharshi-sinha/portfolio",
-      featured: true,
-      pageNumber: "p. 22",
+      pageNumber: "p. 12",
     },
     {
       id: "api-toolkit",
@@ -295,7 +259,7 @@ export const portfolioData = {
       techStack: ["Node.js", "Express", "TypeScript", "REST APIs", "Postman"],
       githubUrl: "https://github.com/maharshi-sinha",
       featured: false,
-      pageNumber: "p. 26",
+      pageNumber: "p. 14",
     },
   ] as Project[],
 
