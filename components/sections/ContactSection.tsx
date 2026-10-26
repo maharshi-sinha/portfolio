@@ -102,7 +102,7 @@ export function ContactSection() {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="e.g. Alex Chen"
+                    placeholder="e.g. Jordan Lee"
                     className="w-full px-3 py-2 text-xs font-mono rounded border border-ink-border dark:border-paper-dark-border bg-paper-subtle/50 dark:bg-paper-dark-subtle/40 text-ink-primary dark:text-ink-white focus:outline-none focus:border-ink-primary dark:focus:border-ink-white transition-colors"
                   />
                 </div>
@@ -115,7 +115,7 @@ export function ContactSection() {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="alex@company.com"
+                    placeholder="jordan@startup.io"
                     className="w-full px-3 py-2 text-xs font-mono rounded border border-ink-border dark:border-paper-dark-border bg-paper-subtle/50 dark:bg-paper-dark-subtle/40 text-ink-primary dark:text-ink-white focus:outline-none focus:border-ink-primary dark:focus:border-ink-white transition-colors"
                   />
                 </div>

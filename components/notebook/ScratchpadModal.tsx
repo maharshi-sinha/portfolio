@@ -25,6 +25,7 @@ const DARK_PALETTE = [
 
 export function ScratchpadModal({ isOpen, onClose }: ScratchpadModalProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const [isDrawing, setIsDrawing] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [color, setColor] = useState("#141414");
@@ -48,21 +49,72 @@ export function ScratchpadModal({ isOpen, onClose }: ScratchpadModalProps) {
   }, [isOpen, onClose]);
 
   useEffect(() => {
-    if (!isOpen || !canvasRef.current) return;
+    if (!isOpen) return;
+
     const canvas = canvasRef.current;
+    const container = containerRef.current;
+    if (!canvas || !container) return;
+
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    // Handle high DPI
-    const rect = canvas.getBoundingClientRect();
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-    ctx.scale(dpr, dpr);
+    const syncCanvasSize = () => {
+      const rect = container.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      if (rect.width === 0 || rect.height === 0) return;
 
-    // Initial canvas setup
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
+      const targetWidth = Math.round(rect.width * dpr);
+      const targetHeight = Math.round(rect.height * dpr);
+
+      // Avoid reallocating canvas bitmap if dimensions haven't changed
+      if (canvas.width === targetWidth && canvas.height === targetHeight) {
+        return;
+      }
+
+      // Preserve drawing if resizing
+      let backupCanvas: HTMLCanvasElement | null = null;
+      if (canvas.width > 0 && canvas.height > 0) {
+        backupCanvas = document.createElement("canvas");
+        backupCanvas.width = canvas.width;
+        backupCanvas.height = canvas.height;
+        const bCtx = backupCanvas.getContext("2d");
+        if (bCtx) {
+          bCtx.drawImage(canvas, 0, 0);
+        }
+      }
+
+      canvas.width = targetWidth;
+      canvas.height = targetHeight;
+      canvas.style.width = `${rect.width}px`;
+      canvas.style.height = `${rect.height}px`;
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.scale(dpr, dpr);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      if (backupCanvas) {
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.drawImage(backupCanvas, 0, 0);
+        ctx.restore();
+      }
+    };
+
+    // Run on frame render to guarantee flex layout calculation has finished
+    const rafId = requestAnimationFrame(() => {
+      requestAnimationFrame(syncCanvasSize);
+    });
+
+    const observer = new ResizeObserver(() => {
+      syncCanvasSize();
+    });
+    observer.observe(container);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
   }, [isOpen]);
 
   const lastPosRef = useRef<{ x: number; y: number } | null>(null);
@@ -156,7 +208,10 @@ export function ScratchpadModal({ isOpen, onClose }: ScratchpadModalProps) {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.restore();
   };
 
   const downloadDrawing = () => {
@@ -232,10 +287,13 @@ export function ScratchpadModal({ isOpen, onClose }: ScratchpadModalProps) {
         </div>
 
         {/* Canvas Area */}
-        <div className="relative flex-1 min-h-[260px] sm:min-h-[400px] bg-white dark:bg-[#131417] bg-notebook-dots cursor-crosshair overflow-hidden touch-none">
+        <div
+          ref={containerRef}
+          className="relative flex-1 min-h-[300px] sm:min-h-[440px] bg-white dark:bg-[#131417] bg-notebook-dots cursor-crosshair overflow-hidden touch-none"
+        >
           <canvas
             ref={canvasRef}
-            className="w-full h-full block"
+            className="absolute inset-0 w-full h-full block cursor-crosshair touch-none"
             onMouseDown={startDrawing}
             onMouseMove={draw}
             onMouseUp={stopDrawing}
@@ -244,7 +302,7 @@ export function ScratchpadModal({ isOpen, onClose }: ScratchpadModalProps) {
             onTouchMove={draw}
             onTouchEnd={stopDrawing}
           />
-          <div className="absolute bottom-2 sm:bottom-3 right-3 sm:right-4 pointer-events-none select-none text-[10px] sm:text-[11px] font-mono text-ink-faint opacity-50">
+          <div className="absolute bottom-2 sm:bottom-3 right-3 sm:right-4 pointer-events-none select-none text-[10px] sm:text-[11px] font-mono text-ink-faint opacity-50 z-10">
             Pen tool active • Canvas reactive
           </div>
         </div>
