@@ -75,6 +75,7 @@ export const portfolioData = {
       twitter: "https://x.com/sinha_maharshi",
       instagram: "https://www.instagram.com/maharshi.sinha/",
       hashnode: "https://maharshisinha.hashnode.dev/",
+      pubdev: "https://pub.dev/packages/flutter_sonner_smooth",
       email: "maharshisinha01@gmail.com",
     },
     resumeUrl: "/Maharshi_Sinha_Resume.pdf",

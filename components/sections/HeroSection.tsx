@@ -5,6 +5,7 @@ import Image from "next/image";
 import { portfolioData } from "@/data/portfolioData";
 import { StampBadge } from "@/components/notebook/StampBadge";
 import { StickyNote } from "@/components/notebook/StickyNote";
+import { FlutterPackageCard } from "@/components/notebook/FlutterPackageCard";
 import { 
   ArrowDownRight, 
   Copy, 
@@ -199,6 +200,9 @@ export function HeroSection() {
               ))}
             </div>
           </div>
+
+          {/* Published Flutter Package Showcase */}
+          <FlutterPackageCard />
         </div>
       </div>
     </section>
