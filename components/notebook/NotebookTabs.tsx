@@ -15,10 +15,9 @@ interface Tab {
 const TABS: Tab[] = [
   { id: "about", number: "01", label: "ABOUT", href: "#about" },
   { id: "experience", number: "02", label: "EXPERIENCE", href: "#experience" },
-  { id: "projects", number: "03", label: "PROJECTS", href: "#projects" },
-  { id: "stack", number: "04", label: "STACK", href: "#stack" },
-  { id: "writing", number: "05", label: "WRITING", href: "#writing" },
-  { id: "contact", number: "06", label: "CONTACT", href: "#contact" },
+  { id: "stack", number: "03", label: "STACK", href: "#stack" },
+  { id: "writing", number: "04", label: "WRITING", href: "#writing" },
+  { id: "contact", number: "05", label: "CONTACT", href: "#contact" },
 ];
 
 interface NotebookTabsProps {

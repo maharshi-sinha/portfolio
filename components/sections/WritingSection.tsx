@@ -7,11 +7,11 @@ export function WritingSection() {
       {/* Notebook Section Header & Page Marker */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-4 sm:pb-6 mb-6 sm:mb-8 border-b border-dashed border-ink-border dark:border-paper-dark-border text-xs font-mono text-ink-muted dark:text-ink-faint gap-1.5 sm:gap-2">
         <div className="flex items-center gap-2">
-          <span className="font-semibold text-ink-primary dark:text-ink-white">[ SECTION 05 ]</span>
+          <span className="font-semibold text-ink-primary dark:text-ink-white">[ SECTION 04 ]</span>
           <span>// WRITINGS &amp; TECHNICAL DISPATCHES</span>
         </div>
         <div className="flex items-center gap-2">
-          <span>PAGE 05</span>
+          <span>PAGE 04</span>
           <span className="opacity-40">•</span>
           <span className="font-handwritten text-sm">published on Hashnode</span>
         </div>

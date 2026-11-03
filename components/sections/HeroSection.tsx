@@ -121,10 +121,10 @@ export function HeroSection() {
           {/* CTA Buttons */}
           <div className="flex items-center gap-2 sm:gap-3 flex-wrap pt-1 sm:pt-2">
             <a
-              href="#projects"
+              href="#experience"
               className="inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-md text-xs font-mono font-medium bg-ink-primary dark:bg-ink-white text-white dark:text-ink-primary hover:opacity-90 transition-opacity shadow-sm"
             >
-              <span>Explore Projects</span>
+              <span>Explore Experience</span>
               <ArrowDownRight className="w-4 h-4" />
             </a>
 
