@@ -88,7 +88,7 @@ export const portfolioData = {
       companyUrl: "https://flashoot.com",
       role: "SDE (Flutter & Full Stack)",
       employmentType: "Full-time",
-      period: "Jul 2026 — Present · 4 mos",
+      period: "Jul 2026 — Present",
       location: "Hyderabad, Telangana, India · On-site",
       description: "Directly handling numerous production mobile applications, end-to-end fullstack engineering (FE & BE), custom internal enterprise CRM tooling, and leading cross-region cloud and server migrations slashing infrastructure costs by up to 90%.",
       bulletPoints: [
@@ -106,7 +106,7 @@ export const portfolioData = {
       companyUrl: "https://prepairo.ai/",
       role: "Application Developer (Flutter)",
       employmentType: "On-site",
-      period: "May 2026 — Jul 2026 · 3 mos",
+      period: "May 2026 — Jul 2026 · 3 mos · Contract",
       location: "Bengaluru, Karnataka, India · On-site",
       description: "Architected high-performance mobile application workflows and responsive UI components using Flutter for PrepAiro's AI-driven ed-tech & exam-prep platform.",
       bulletPoints: [
@@ -122,7 +122,7 @@ export const portfolioData = {
       companyUrl: "https://koncepts.school",
       role: "Application Developer (Flutter & Electron)",
       employmentType: "On-site",
-      period: "May 2026 — Jul 2026 · 3 mos",
+      period: "May 2026 — Jul 2026 · 3 mos · Contract",
       location: "Bengaluru, Karnataka, India · On-site",
       description: "Drove multi-platform development across desktop, web, and mobile: built interactive AI Canvas capabilities, delivered comprehensive web & mobile app UI enhancements, and engineered AI examination software using Electron for IB students.",
       bulletPoints: [
